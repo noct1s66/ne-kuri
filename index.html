@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="НЕ КУРИ. Твой путь к жизни без никотина.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>НЕ КУРИ</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d110e;--panel:#151c17;--panel2:#1b241e;--line:#29352c;--text:#f1f5f1;--muted:#9aa99d;--green:#9be36b;--green2:#c3f59d;--danger:#ff9b8d;--radius:22px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2b20 0%,var(--bg) 58%);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+    button,input,select{font:inherit}button{cursor:pointer}.app{width:min(100%,560px);margin:0 auto;padding:18px 18px 28px}.screen{display:none}.screen.active{display:block}.hero{padding:18px 2px 20px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h1{font-size:34px;line-height:1.04;margin:8px 0 8px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted)}
+    .card{background:linear-gradient(145deg,rgba(27,36,30,.98),rgba(19,26,21,.98));border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:0 0 14px;box-shadow:0 12px 35px #0002}.card-title{font-size:14px;color:var(--muted);margin:0 0 12px}.big-number{font-size:clamp(36px,10vw,54px);font-weight:800;letter-spacing:-.055em;line-height:1.08}.green{color:var(--green)}.sub{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;background:#0e1510;border:1px solid #263329;border-radius:17px}.stat strong{display:block;font-size:23px;letter-spacing:-.04em;margin-bottom:3px}.stat span{font-size:12px;color:var(--muted)}
+    .progress-ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--progress,0%),#2b382e 0);position:relative;margin:4px auto 15px}.progress-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#151d17}.ring-inner{position:relative;text-align:center}.ring-inner b{font-size:25px;display:block}.ring-inner small{font-size:10px;color:var(--muted)}
+    .fact{border-color:#34452f;background:linear-gradient(145deg,#1c291b,#151d17)}.fact-label{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.12em}.fact p{margin:8px 0 0;font-size:14px;color:#dce7dc}.ad-slot{height:82px;border:1px dashed #344238;border-radius:18px;margin:14px 0 18px;display:grid;place-items:center;color:#718174;font-size:11px;letter-spacing:.08em}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.03em}.pill{border:1px solid #3b5038;color:var(--green);background:#1b2a1b;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}
+    .nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0d120fee;backdrop-filter:blur(18px);border-top:1px solid #263128;display:flex;justify-content:center}.nav-inner{width:min(100%,520px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nav button{border:0;background:transparent;color:#819086;padding:9px 5px 7px;border-radius:15px;font-size:11px}.nav button .ico{display:block;font-size:19px;margin-bottom:3px}.nav button.active{background:#1c2a1c;color:var(--green);font-weight:700}
+    .btn{width:100%;border:0;border-radius:15px;padding:14px 16px;background:var(--green);color:#14200f;font-weight:800;margin-top:8px}.btn.secondary{background:#263329;color:var(--text);border:1px solid #39483b}.btn.danger{background:#38221f;color:#ffb1a5;border:1px solid #633b34}.field{margin:0 0 14px}.field label{display:block;font-size:13px;color:#b8c5ba;margin:0 0 7px}.field input,.field select{width:100%;background:#0e1510;border:1px solid #344238;color:var(--text);border-radius:13px;padding:13px 12px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.field small{color:var(--muted);font-size:11px;display:block;margin-top:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.achievement{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #29352c}.achievement:last-child{border:0}.ach-icon{width:40px;height:40px;border-radius:13px;background:#263a24;display:grid;place-items:center;font-size:19px}.achievement strong{display:block;font-size:14px}.achievement small{color:var(--muted);font-size:12px}.locked{opacity:.42;filter:grayscale(.7)}.empty{text-align:center;padding:22px;color:var(--muted)}.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#e5f7d8;color:#14200f;padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+    @media(min-width:560px){body{padding-top:18px}.app{padding-top:22px}.nav{bottom:18px;left:50%;right:auto;transform:translateX(-50%);width:min(520px,calc(100% - 28px));border:1px solid #29352c;border-radius:22px}.hero h1{font-size:40px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen active">
+      <header class="hero"><div class="eyebrow">ТВОЙ НОВЫЙ РИТМ</div><h1>НЕ КУРИ<span class="green">.</span></h1><p>Каждый день без никотина имеет значение.</p></header>
+      <div class="card">
+        <p class="card-title">Ты уже без никотина</p>
+        <div class="big-number green" id="homeDays">0 дней</div>
+        <p class="sub" id="homeSince">Начни свой путь сегодня</p>
+        <div style="height:1px;background:#2b382e;margin:17px 0"></div>
+        <div class="stats">
+          <div class="stat"><strong class="green" id="homeSaved">€0.00</strong><span>сэкономлено</span></div>
+          <div class="stat"><strong id="homeHours">0 ч</strong><span>времени без никотина</span></div>
+        </div>
+      </div>
+      <div class="card"><p class="card-title">Твоя мотивация на сегодня</p><div style="font-size:18px;font-weight:700;line-height:1.35" id="motivation">Не нужно пройти весь путь сегодня. Достаточно сделать следующий шаг.</div><button class="btn secondary" id="newMotivation">Другая мысль</button></div>
+      <div class="card fact"><div class="fact-label">ЗНАЕШЬ ЛИ ТЫ?</div><p>Уже через 20 минут после последней сигареты частота сердечных сокращений начинает возвращаться к норме. Восстановление начинается раньше, чем кажется.</p><p class="sub" style="margin-top:9px">Источник: WHO, материалы о пользе отказа от табака.</p></div>
+      <div class="ad-slot" aria-label="Место для будущей рекламы">МЕСТО ДЛЯ РЕКЛАМЫ</div>
+      <button class="btn" id="homeEdit">Настроить мой профиль</button>
+    </section>
+
+    <section id="progress" class="screen">
+      <header class="hero"><div class="eyebrow">МАЛЕНЬКИЕ ШАГИ</div><h1>Твой прогресс<span class="green">.</span></h1><p>Посмотри, сколько уже позади.</p></header>
+      <div class="card" style="text-align:center"><div class="progress-ring" id="ring"><div class="ring-inner"><b id="ringDays">0</b><small>ДНЕЙ</small></div></div><div style="font-size:20px;font-weight:800" id="progressTitle">Твой путь начинается</div><p class="sub" id="progressDate">Каждый шаг считается.</p></div>
+      <div class="card"><p class="card-title">Цифры твоего пути</p><div class="stats"><div class="stat"><strong class="green" id="progressSaved">€0.00</strong><span>денег осталось у тебя</span></div><div class="stat"><strong id="progressHours">0</strong><span>часов без никотина</span></div><div class="stat"><strong id="progressWeeks">0</strong><span>полных недель</span></div><div class="stat"><strong id="progressMonths">0</strong><span>дней подряд</span></div></div></div>
+      <div class="card"><p class="card-title">Твои достижения</p><div id="achievements"></div></div>
+      <p class="notice">Расчёты приблизительные и основаны на введённых тобой расходах. Если случился срыв, это не обнуляет твои усилия. Ты можешь продолжить путь.</p>
+    </section>
+
+    <section id="profile" class="screen">
+      <header class="hero"><div class="eyebrow">ТВОИ НАСТРОЙКИ</div><h1>Профиль<span class="green">.</span></h1><p>Укажи привычку, которую хочешь оставить позади.</p></header>
+      <form id="profileForm" class="card">
+        <div class="field"><label for="product">Что ты использовал?</label><select id="product"><option value="cigarettes">Обычные сигареты</option><option value="iqos">IQOS / нагревание табака</option><option value="vape">Вейп / одноразка</option><option value="liquid">Жидкость для вейпа</option><option value="pouches">Никотиновые паучи</option><option value="other">Другое</option></select></div>
+        <div class="field"><label for="price">Цена упаковки / устройства</label><input id="price" type="number" min="0" step="0.01" placeholder="Например, 5.50" required></div>
+        <div class="grid2"><div class="field"><label for="currency">Валюта</label><select id="currency"><option>EUR</option><option>USD</option><option>PLN</option><option>UAH</option><option>CZK</option><option>GBP</option></select></div><div class="field"><label for="daysPerUnit">На сколько дней хватает?</label><input id="daysPerUnit" type="number" min="0.1" step="0.1" placeholder="Например, 2" required></div></div>
+        <div class="field" id="cigCountWrap"><label for="cigCount">Сигарет в упаковке (необязательно)</label><input id="cigCount" type="number" min="1" step="1" placeholder="Например, 20"><small>Нужно только для расчёта количества невыкуренных сигарет.</small></div>
+        <div class="field"><label for="quitDate">Дата отказа</label><input id="quitDate" type="date" required></div>
+        <div class="field"><label for="displayName">Как к тебе обращаться? (необязательно)</label><input id="displayName" type="text" maxlength="30" placeholder="Твоё имя"></div>
+        <button class="btn" type="submit">Сохранить профиль</button>
+        <p class="notice" style="margin:12px 0 0">Данные сохраняются только в этом браузере на твоём устройстве. Не удаляй данные сайта, если хочешь сохранить прогресс.</p>
+      </form>
+      <div class="card"><p class="card-title">НЕ КУРИ Premium</p><div style="font-weight:700;font-size:17px">Меньше отвлечений. Больше фокуса.</div><p class="sub">В будущем Premium уберёт рекламу и добавит дополнительные возможности. Основные функции останутся бесплатными.</p><span class="pill">Скоро</span></div>
+      <button class="btn danger" id="resetData">Сбросить все данные</button>
+    </section>
+  </main>
+  <nav class="nav"><div class="nav-inner"><button class="active" data-tab="home"><span class="ico">⌂</span>Главная</button><button data-tab="progress"><span class="ico">◷</span>Прогресс</button><button data-tab="profile"><span class="ico">⚙</span>Профиль</button></div></nav>
+  <div class="toast" id="toast">Сохранено</div>
+  <script>
+    const KEY='ne-kuri-profile-v1';
+    const $=id=>document.getElementById(id);
+    const fmt=(n,c)=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+    const dayMs=86400000;
+    let profile=null;
+    const motivations=['Не нужно пройти весь путь сегодня. Достаточно сделать следующий шаг.','Тяга приходит волной. Дай ей время пройти, не принимая решение на её пике.','Ты не обязан быть идеальным. Важно возвращаться к своему решению.','День без никотина это день, в котором выбор снова за тобой.','Сделай паузу, выпей воды, подыши. Иногда этого достаточно для следующего шага.','Ты строишь новую привычку постепенно. Не торопи себя.'];
+    function daysElapsed(){if(!profile)return 0;const start=new Date(profile.quitDate+'T00:00:00');const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.max(0,Math.floor((today-start)/dayMs));}
+    function hoursElapsed(){if(!profile)return 0;const start=new Date(profile.quitDate+'T00:00:00');return Math.max(0,Math.floor((Date.now()-start.getTime())/3600000));}
+    function dailyCost(){return profile?Number(profile.price)/Number(profile.daysPerUnit):0;}
+    function saved(){return dailyCost()*Math.max(0,(Date.now()-new Date(profile.quitDate+'T00:00:00').getTime())/dayMs);}
+    function plural(n,a,b,c){n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1===1)return a;return c;}
+    function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}
+    function switchTab(tab){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='progress')renderProgress();if(tab==='home')renderHome();window.scrollTo({top:0,behavior:'smooth'});}
+    document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+    function renderHome(){if(!profile){$('homeDays').textContent='0 дней';$('homeSince').textContent='Настрой профиль, чтобы начать';$('homeSaved').textContent=fmt(0,'EUR');$('homeHours').textContent='0 ч';return;}const d=daysElapsed(),h=hoursElapsed();$('homeDays').textContent=d+' '+plural(d,'день','дня','дней');$('homeSince').textContent='С '+new Date(profile.quitDate+'T00:00:00').toLocaleDateString('ru-RU');$('homeSaved').textContent=fmt(saved(),profile.currency);$('homeHours').textContent=h.toLocaleString('ru-RU')+' ч';}
+    const milestones=[{d:1,i:'🌱',t:'Первый день',s:'Ты начал менять привычку.'},{d:3,i:'🌿',t:'Три дня',s:'Уже есть первые важные шаги.'},{d:7,i:'🪴',t:'Первая неделя',s:'Семь дней нового выбора.'},{d:14,i:'🌳',t:'Две недели',s:'Ты продолжаешь двигаться вперёд.'},{d:30,i:'🏅',t:'Один месяц',s:'Целый месяц усилий.'},{d:90,i:'🏆',t:'Три месяца',s:'Большой этап позади.'},{d:365,i:'👑',t:'Один год',s:'Год новых привычек.'}];
+    function renderProgress(){if(!profile){$('progressTitle').textContent='Сначала настрой профиль';$('progressDate').textContent='Добавь дату отказа и расходы во вкладке «Профиль».';$('ringDays').textContent='0';$('ring').style.setProperty('--progress','0%');$('achievements').innerHTML='<div class="empty">Твои достижения появятся здесь.</div>';return;}const d=daysElapsed(),h=hoursElapsed();$('ringDays').textContent=d;$('ring').style.setProperty('--progress',Math.min(100,d/30*100)+'%');$('progressTitle').textContent=d===0?'Сегодня твой первый день':d+' '+plural(d,'день','дня','дней')+' без никотина';$('progressDate').textContent='Старт: '+new Date(profile.quitDate+'T00:00:00').toLocaleDateString('ru-RU');$('progressSaved').textContent=fmt(saved(),profile.currency);$('progressHours').textContent=h.toLocaleString('ru-RU');$('progressWeeks').textContent=Math.floor(d/7);$('progressMonths').textContent=d;$('achievements').innerHTML=milestones.map(m=>`<div class="achievement ${d>=m.d?'':'locked'}"><div class="ach-icon">${m.i}</div><div><strong>${m.t}</strong><small>${m.s} ${d>=m.d?'✓':'· '+m.d+' дней'}</small></div></div>`).join('');}
+    function loadProfile(){try{profile=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){profile=null}if(profile){$('product').value=profile.product||'cigarettes';$('price').value=profile.price;$('currency').value=profile.currency;$('daysPerUnit').value=profile.daysPerUnit;$('cigCount').value=profile.cigCount||'';$('quitDate').value=profile.quitDate;$('displayName').value=profile.displayName||'';}toggleCigCount();renderHome();}
+    function toggleCigCount(){$('cigCountWrap').style.display=$('product').value==='cigarettes'?'block':'none';}
+    $('product').addEventListener('change',toggleCigCount);
+    $('profileForm').addEventListener('submit',e=>{e.preventDefault();const p={product:$('product').value,price:Number($('price').value),currency:$('currency').value,daysPerUnit:Number($('daysPerUnit').value),cigCount:Number($('cigCount').value)||null,quitDate:$('quitDate').value,displayName:$('displayName').value.trim()};if(!(p.price>0)||!(p.daysPerUnit>0)||!p.quitDate){showToast('Проверь введённые данные');return;}if(new Date(p.quitDate+'T00:00:00')>new Date()){showToast('Дата отказа не может быть в будущем');return;}profile=p;localStorage.setItem(KEY,JSON.stringify(profile));renderHome();renderProgress();showToast('Профиль сохранён');switchTab('home');});
+    $('homeEdit').addEventListener('click',()=>switchTab('profile'));
+    $('newMotivation').addEventListener('click',()=>{let next;do{next=motivations[Math.floor(Math.random()*motivations.length)]}while(next===$('motivation').textContent);$('motivation').textContent=next;});
+    $('resetData').addEventListener('click',()=>{if(confirm('Удалить профиль и весь сохранённый прогресс на этом устройстве?')){localStorage.removeItem(KEY);profile=null;$('profileForm').reset();$('currency').value='EUR';toggleCigCount();renderHome();renderProgress();showToast('Данные удалены');switchTab('home');}});
+    if(!$('quitDate').value)$('quitDate').value=new Date().toISOString().slice(0,10);
+    loadProfile();
+    if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  </script>
+</body>
+</html>
